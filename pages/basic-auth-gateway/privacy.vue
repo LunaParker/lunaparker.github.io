@@ -3,6 +3,7 @@ const product = {
   name: 'Basic Auth Gateway',
   kind: 'Browser extension',
   icon: '/products/basic-auth-gateway.svg',
+  home: '/basic-auth-gateway/',
   accent: '#6b4fbb',
 }
 

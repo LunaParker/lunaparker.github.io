@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import type { Policy } from '~/utils/policy'
 
 const props = defineProps<{
-  product: { name: string, kind: string, icon: string, accent?: string }
+  product: { name: string, kind: string, icon: string, home: string, accent?: string }
   policy: Policy
 }>()
 
@@ -24,13 +24,13 @@ const number = (i: number) => String(i + 1).padStart(2, '0')
     <div class="container">
       <header class="policy__grid policy__head stagger">
         <div class="policy__aside">
-          <div class="policy__mark">
+          <NuxtLink :to="product.home" class="policy__mark">
             <img :src="product.icon" alt="" width="56" height="56" class="policy__icon">
             <div>
               <span class="policy__product">{{ product.name }}</span>
               <span class="label policy__kind">{{ product.kind }}</span>
             </div>
-          </div>
+          </NuxtLink>
           <p v-if="policy.updated" class="policy__updated">
             <span class="label">Last updated</span>
             <time :datetime="policy.updatedIso ?? undefined">{{ policy.updated }}</time>
@@ -65,8 +65,8 @@ const number = (i: number) => String(i + 1).padStart(2, '0')
 
       <footer class="policy__grid policy__foot">
         <div class="policy__column">
-          <NuxtLink to="/" class="btn btn-outlined">
-            <UiIcon name="chev" :size="16" class="policy__back-icon" /> Back to portfolio
+          <NuxtLink :to="product.home" class="btn btn-outlined">
+            <UiIcon name="chev" :size="16" class="policy__back-icon" /> Back to {{ product.name }}
           </NuxtLink>
         </div>
       </footer>
@@ -95,7 +95,12 @@ const number = (i: number) => String(i + 1).padStart(2, '0')
   display: flex
   align-items: center
   gap: 14px
-  padding-top: 0.5rem
+  width: fit-content
+  margin-top: 0.5rem
+
+.policy__mark:focus-visible
+  outline-offset: 6px
+  border-radius: 16px
 
 .policy__icon
   flex: none
@@ -103,6 +108,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0')
   height: 56px
   border-radius: 12px
   box-shadow: 0 10px 26px -10px unquote("color-mix(in oklch, var(--product-accent, #000) 70%, transparent)")
+  transition: transform var(--dur-med) var(--spring-standard), box-shadow var(--dur-med) var(--spring-gentle)
 
 .policy__product
   display: block
@@ -112,6 +118,18 @@ const number = (i: number) => String(i + 1).padStart(2, '0')
   letter-spacing: -0.015em
   line-height: 1.2
   color: var(--on-surface)
+  text-decoration: underline 1px transparent
+  text-underline-offset: 3px
+  transition: text-decoration-color var(--dur-short)
+
+// The mark leads to the product's page: the tile lifts and the name takes the reading-link underline
+.policy__mark:hover
+  .policy__icon
+    transform: translateY(-2px)
+    box-shadow: 0 14px 30px -10px unquote("color-mix(in oklch, var(--product-accent, #000) 80%, transparent)")
+
+  .policy__product
+    text-decoration-color: currentColor
 
 .policy__kind
   display: block
@@ -283,7 +301,7 @@ const number = (i: number) => String(i + 1).padStart(2, '0')
     margin-bottom: 2.25rem
 
   .policy__mark
-    padding-top: 0
+    margin-top: 0
 
   .policy__updated
     margin-top: 0

@@ -31,5 +31,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 
-- Whether the policy page links back to the landing page.
 - A shared component for later products: extract when the second product arrives.

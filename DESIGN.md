@@ -278,7 +278,7 @@ Material's shape scale, applied with conviction: pills (`full`) for every button
 Confident pills that invert to ink.
 - **Shape:** fully rounded (9999px), 0.85rem by 1.5rem, weight 600 at 0.95rem, icon gap 0.6rem, never wrapping.
 - **Filled:** accent fill with on-primary text; on hover it turns to ink with surface text and a 4px translucent halo. Used for the nav's "Get in touch".
-- **Outlined:** transparent with a 1px outline stroke; on hover it fills with ink. The most used variant, including the policy page's "Back to portfolio".
+- **Outlined:** transparent with a 1px outline stroke; on hover it fills with ink. The most used variant, including the back links at the foot of the privacy pages ("Back to portfolio", or "Back to <product>" on a product policy).
 - **Brand:** ink fill that turns to the accent with an accent glow on hover.
 - **Text:** accent-ink label, tighter padding.
 - **Shy Owl gradient:** ink fill whose hover cross-fades the 135-degree brand gradient in underneath the label, with a coral glow.
@@ -304,7 +304,7 @@ Confident pills that invert to ink.
 
 ### Product Policy (signature component)
 The reusable layout for `/<product>/privacy/` (`components/ProductPolicy.vue`), fed by the product's own policy markdown, parsed unchanged.
-- **Mark:** the product's icon as a 56px tile with 12px corners and a shadow tinted by the per-product `accent`, beside the product name (display 700, 1.1875rem) and its kind as a mono label. "Last updated" follows as a label over the date in display 600.
+- **Mark:** the product's icon as a 56px tile with 12px corners and a shadow tinted by the per-product `accent`, beside the product name (display 700, 1.1875rem) and its kind as a mono label. The mark links to the product's landing page (`product.home`): on hover the tile lifts 2px and its glow deepens, and the name takes the reading-link underline. "Last updated" follows as a label over the date in display 600.
 - **Title:** the policy title in gradient text, display 800 up to 6rem; a trailing "for <product>" is kept for assistive tech but hidden, since the mark already names the product.
 - **Margin heads:** each section opens with one hairline spanning both columns (`color-mix(in oklch, var(--on-surface) 12%, transparent)`), a two-digit mono numeral in accent ink, and its heading in the margin column. The margin head is sticky at 6rem from the top; when pinned (a `scroll-state(stuck: top)` container query) the numeral turns to ink at weight 600, so the reader sees which section they are in.
 - **Body:** 1.0625rem / 1.7 in on-surface-variant at the 40rem measure; accent dot bullets; links in accent ink with a 1px underline offset 3px; strong text in ink.

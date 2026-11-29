@@ -31,4 +31,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 
-- Whether anything on the site links to product pages (none yet; the route is prerendered explicitly).
+- Whether the main site links to product pages (only the landing and policy pages link to each other; both routes are prerendered explicitly).

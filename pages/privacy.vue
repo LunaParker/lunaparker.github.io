@@ -25,7 +25,7 @@ onMounted(() => {
   <article :style="{ minHeight: '100vh', padding: '120px 0 80px' }">
     <div class="container" :style="{ maxWidth: '760px' }">
       <div class="label section-kicker" :style="{ color: 'var(--on-surface-variant)', marginBottom: '20px' }">
-        <span>Last updated November 1, 2026</span>
+        <span>Last updated December 15, 2026</span>
       </div>
 
       <h1 class="title">
@@ -90,7 +90,10 @@ onMounted(() => {
           This site is hosted on Cloudflare Pages, served through Cloudflare's CDN, and uses Cloudflare DNS. The
           contact form is processed by a Cloudflare Worker. When you visit the site or submit the contact form,
           Cloudflare may log information about your visit, including your IP address, user-agent, and request
-          metadata, in order to operate its services and protect against abuse.
+          metadata, in order to operate its services and protect against abuse. The contact form's Worker also
+          keeps a log of each request it receives for seven days, so we can troubleshoot the form when it fails.
+          Each log entry records your IP address, user-agent, approximate location (such as your country and city)
+          and the time of the request, but never the contents of your message.
         </p>
         <p>
           The contact form is also protected by Cloudflare Turnstile (a CAPTCHA replacement). When the form verifies

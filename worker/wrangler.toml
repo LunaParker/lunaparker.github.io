@@ -8,6 +8,14 @@ compatibility_date = "2025-04-01"
 ALLOWED_ORIGINS = "https://lunaparker.dev,https://www.lunaparker.dev,https://lunaparker.github.io,http://localhost:3000"
 CONTACT_FROM = "contact@forms.lunaparker.dev"
 
+# Workers Logs: invocation logs keep request headers, including the client IP, for 7 days.
+# pages/privacy.vue discloses this; update it if the logging changes.
+[observability]
+enabled = true
+
+[observability.logs]
+invocation_logs = true
+
 # Set secrets via:
 #   wrangler secret put TURNSTILE_SECRET
 #   wrangler secret put CONTACT_TO   (inbox for submissions; a verified Email Routing destination)

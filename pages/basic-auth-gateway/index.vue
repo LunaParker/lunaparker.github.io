@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
-const version = '0.1.0'
+const version = '0.1.1'
 const files = `https://files.lunaparker.dev/basic-auth-gateway/v${version}`
 const storeUrl = 'https://chromewebstore.google.com/detail/basic-auth-gateway/djheidmbcimneicefamggggpkchbepnn'
 // The extension manifest's own description
